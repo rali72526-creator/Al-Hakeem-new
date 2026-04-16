@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "AppUser": {
+      "title": "AppUser",
+      "description": "A user account for the application.",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "description": "The unique username for the user."
+        },
+        "password": {
+          "type": "string",
+          "description": "The password for the user."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "user"],
+          "description": "The role of the user."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "The device ID bound to this user."
+        }
+      },
+      "required": ["username", "password", "role"]
+    }
+  },
+  "firestore": {
+    "/app_users/{username}": {
+      "schema": {
+        "$ref": "#/entities/AppUser"
+      },
+      "description": "Stores user accounts and device bindings."
+    }
+  }
+}

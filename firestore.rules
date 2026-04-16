@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /app_users/{username} {
+      // Prototype rules: Allowing read/write for the custom Express backend.
+      // In a production app, use Firebase Admin SDK on the backend instead of Client SDK.
+      allow read, write: if true;
+    }
+  }
+}
